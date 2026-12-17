@@ -21,7 +21,7 @@ jobs:
             IMAGE=${{ secrets.DOCKER_USERNAME }}/myapp
             TAG=${{ github.event.workflow_run.head_sha }}
             sudo apt-get update -y
-            sudo apt-get install -y docker.io apache2
+            sudo apt-get install -y docker.io
             sudo docker rm -f myapp || true
             sudo docker pull $IMAGE:$TAG
-            sudo docker run -d --name myapp -p 8080:80
+            sudo docker run -d --name myapp -p 80:80 $IMAGE:$TAG
